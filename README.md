@@ -42,7 +42,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 | Colours `#e2ddce` `#e6ff87` `#000` | Notion › DairyPill Brand Guidelines › Visual Identity |
 | Typography | Notion: Instrument Serif (titles), Geist Mono Light (paragraphs) and Geist Mono Semibold (highlights), all self-hosted |
 | Wordmark | Official logo on dairypill.com, traced to SVG unchanged |
-| Backdrop | One flat studio blue `#B8D8EE`, edge to edge, no clouds or horizon; a soft contact shadow under the cone tip |
+| Sky and clouds | Art direction from the Black Friday hero in Notion; a soft contact shadow under the cone tip |
 | Sound | Synthesised with Web Audio, so no audio files |
 
 ## 3. Architecture
@@ -70,7 +70,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 
 ### Accessibility
 
-- **Sound:** off by default; the toggle uses `aria-pressed` and is labelled "Sound on/off". The music pauses when the tab is hidden.
+- **Sound:** off by default; the toggle uses `aria-pressed` and is labelled "Sound on/off". The music pauses when the tab is hidden. On iPhone it plays even with the ringer on silent (`navigator.audioSession = playback`, or a silent `<audio>` loop on older iOS), and the audio context is resumed on `touchend`/`click`, the gestures iOS accepts.
 - **Keyboard:** Tab reaches the balloon first and shows a dashed focus style. Enter or Space fires; focus then moves to the CTA.
 - **Reduced motion:**
   - The balloon and the tablet stay still.
@@ -88,7 +88,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 - **Tablet:** waits beside the cone, flies, bursts the balloon when it arrives, and can be tapped itself.
 - **Payoff:** splash at impact, cow centred and still visible, CTA inside the stain and navigating once.
 - **No thanks and sound:** "No thanks" goes to the homepage once; sound is off by default and the choice persists; "\*Demo offer only." is fine print.
-- **Studio look:** flat `#B8D8EE` backdrop with no clouds, cone contact shadow (≈ 57 × 6 px at 390) with no scrolling, no balloon glow, chewing cow once settled.
+- **Look:** sky gradient with clouds, cone contact shadow (≈ 57 × 6 px at 390) with no scrolling, no balloon glow, chewing cow once settled.
 - **Other modes:** keyboard and reduced motion.
 
 **Not verified:**

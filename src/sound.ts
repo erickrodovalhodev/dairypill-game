@@ -37,6 +37,17 @@ export function setMuted(m: boolean) {
 
 /** Call from inside a user gesture (tap / key) so audio is allowed to start. */
 export function unlockAudio() {
+  // iOS: play through the silent switch, like a video would (Safari 16.4+).
+  try {
+    const session = (navigator as unknown as { audioSession?: { type: string } }).audioSession
+    if (session) {
+      if (session.type !== 'playback') session.type = 'playback'
+    } else {
+      playSilentMediaLoop() // older iOS: a playing <audio> element moves the page to the media channel
+    }
+  } catch {
+    /* not supported: fine */
+  }
   if (!ctx) {
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
     if (!AC) return
@@ -52,6 +63,35 @@ export function unlockAudio() {
     startMusic()
   }
   if (ctx.state === 'suspended' && !document.hidden) void ctx.resume()
+}
+
+/**
+ * Older iOS mutes Web Audio when the ringer switch is on silent, but not <audio>/<video>.
+ * Playing a looping, silent <audio> element (started inside the gesture) switches the page
+ * to the media channel, and Web Audio then plays through like a video would.
+ */
+let silentEl: HTMLAudioElement | null = null
+function playSilentMediaLoop() {
+  if (silentEl) return
+  const rate = 8000
+  const samples = rate / 2 // 0.5 s of silence, 8-bit mono WAV
+  const buf = new ArrayBuffer(44 + samples)
+  const v = new DataView(buf)
+  const str = (o: number, t: string) => [...t].forEach((ch, i) => v.setUint8(o + i, ch.charCodeAt(0)))
+  str(0, 'RIFF'); v.setUint32(4, 36 + samples, true); str(8, 'WAVE'); str(12, 'fmt ')
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true)
+  str(36, 'data'); v.setUint32(40, samples, true)
+  for (let i = 0; i < samples; i++) v.setUint8(44 + i, 128)
+  silentEl = document.createElement('audio')
+  silentEl.setAttribute('playsinline', '')
+  silentEl.setAttribute('x-webkit-airplay', 'deny')
+  silentEl.loop = true
+  silentEl.preload = 'auto'
+  silentEl.src = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }))
+  void silentEl.play().catch(() => {
+    silentEl = null // not allowed from this gesture; retried on the next one
+  })
 }
 
 /* ─── Background music: a gentle music-box loop (C major, I–vi–IV–V, 84 bpm) ─── */
@@ -164,6 +204,7 @@ const tone = (c: AudioContext, out: AudioNode, type: OscillatorType, f0: number,
 
 export function play(name: Sfx, opts: { duration?: number } = {}) {
   if (!ctx || !master) return
+  if (ctx.state !== 'running' && !document.hidden) void ctx.resume() // iOS can leave it suspended after the first touch
   if (!muted) performance.mark(`lb:sfx:${name}`)
   const c = ctx
   const out = master
@@ -200,4 +241,16 @@ export function play(name: Sfx, opts: { duration?: number } = {}) {
       break
     }
   }
+}
+
+/**
+ * iOS Safari only lets audio start from touchend/click (not touchstart/pointerdown), so keep
+ * retrying the unlock on those gestures until the context is actually running.
+ */
+if (typeof window !== 'undefined') {
+  const retry = () => {
+    if (!ctx) return // nothing created yet: the app calls unlockAudio() on the first gesture
+    if (ctx.state !== 'running' && !document.hidden) void ctx.resume()
+  }
+  for (const ev of ['touchend', 'click', 'keydown'] as const) window.addEventListener(ev, retry, { passive: true })
 }

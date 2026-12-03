@@ -174,7 +174,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 390, height: 664 }, { wi
   ok('tablet tap: fires the tablet and pops the balloon once', (await marks(p, 'lb:hit')) === 1 && (await marks(p, 'lb:fire')) === 1 && (await marks(p, 'lb:pop')) === 1);
   await ctx.close(); }
 
-// ── Studio look: flat blue, no clouds, cone contact shadow, no balloon glow, chewing cow at the end
+// ── Look: sky + clouds, cone contact shadow, no balloon glow, chewing cow at the end
 for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 553 }]) {
   const o = await open(vp); const { p, ctx } = o; const tag = `${vp.width}x${vp.height}`;
   const g = await p.evaluate(() => {
@@ -184,7 +184,7 @@ for (const vp of [{ width: 390, height: 844 }, { width: 375, height: 553 }]) {
       sw: sh.width, sh: sh.height, shBottom: sh.bottom, shCx: sh.x + sh.width / 2, coneCx: cone.x + cone.width / 2, coneBottom: cone.bottom,
       glow: getComputedStyle(document.querySelector('#balloon > path')).animationName, scroll: document.documentElement.scrollHeight > innerHeight };
   });
-  ok(`${tag} studio backdrop: flat #B8D8EE, no clouds`, g.bg === 'rgb(184, 216, 238)' && g.bgImg === 'none' && g.clouds === 0, JSON.stringify({ bg: g.bg, img: g.bgImg }));
+  ok(`${tag} sky backdrop: gradient + clouds`, g.bgImg.startsWith('linear-gradient') && g.clouds === 1, JSON.stringify({ img: g.bgImg.slice(0, 40) }));
   ok(`${tag} contact shadow under the cone tip, centred, fits without scrolling`, Math.abs(g.shCx - g.coneCx) < 2 && g.shBottom <= vp.height && !g.scroll && (vp.width !== 390 || (g.sw > 45 && g.sw < 65 && g.sh > 4 && g.sh < 8)), `${g.sw.toFixed(0)}×${g.sh.toFixed(1)} px`);
   ok(`${tag} balloon has no decorative glow`, g.glow === 'none');
   const bb = await balloonBox(p); await tap(o, bb.cx, bb.cy);

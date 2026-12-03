@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import wordmark from './brand/wordmark.svg?raw'
-import { IceCreamArt, RIG_MARKUP, SPLAT, SPLAT_MARKUP } from './components/art'
+import { CloudsArt, IceCreamArt, RIG_MARKUP, SPLAT, SPLAT_MARKUP } from './components/art'
 import chewingCowSvg from './assets/happy-chewing-cow.svg?raw'
 import tabletSvg from './assets/tablet.svg?raw'
 import { COPY, DESTINATION_URL, HOME_URL, RIG, SCENE, SCOOP_TOP, TABLET, TIMING } from './config'
@@ -339,6 +339,8 @@ export function App() {
     // Music starts on the very first gesture anywhere on the page (browser autoplay rules).
     const firstGesture = () => unlockAudio()
     window.addEventListener('pointerdown', firstGesture, { once: true })
+    window.addEventListener('touchend', firstGesture, { once: true })
+    window.addEventListener('click', firstGesture, { once: true })
     window.addEventListener('keydown', firstGesture, { once: true })
     balloon.addEventListener('pointerdown', onPointer)
     balloon.addEventListener('click', popBalloon) // assistive tech activation
@@ -347,6 +349,8 @@ export function App() {
       stage?.removeEventListener('pointerdown', onMiss)
       tablet?.removeEventListener('pointerdown', onTablet)
       window.removeEventListener('pointerdown', firstGesture)
+      window.removeEventListener('touchend', firstGesture)
+      window.removeEventListener('click', firstGesture)
       window.removeEventListener('keydown', firstGesture)
       balloon.removeEventListener('pointerdown', onPointer)
       balloon.removeEventListener('click', popBalloon)
@@ -423,6 +427,7 @@ export function App() {
 
   return (
     <main ref={appRef} class={`app${won ? ' is-won' : ''}${hitDone ? ' is-hit' : ''}`}>
+      <CloudsArt />
       <header class="top">
         <div class="wordmark" role="img" aria-label="DairyPill" dangerouslySetInnerHTML={{ __html: wordmark }} />
         <h1 class="headline" aria-hidden={won}>

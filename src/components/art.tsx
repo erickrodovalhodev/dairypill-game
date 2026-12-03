@@ -54,3 +54,33 @@ export function IceCreamArt() {
     </g>
   )
 }
+
+/** Soft clouds across the whole page. */
+export function CloudsArt() {
+  const puff = (x: number, y: number, s: number, o = 0.9) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`} opacity={o}>
+      <ellipse cx="0" cy="0" rx="60" ry="26" />
+      <ellipse cx="-30" cy="-12" rx="30" ry="24" />
+      <ellipse cx="18" cy="-22" rx="36" ry="30" />
+      <ellipse cx="50" cy="-6" rx="26" ry="20" />
+    </g>
+  )
+  return (
+    <svg class="clouds" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" />
+        </filter>
+      </defs>
+      <g fill="#fff" filter="url(#soft)">
+        {puff(110, 230, 1.4, 0.7)}
+        {puff(1080, 170, 1.6, 0.75)}
+        {puff(280, 700, 2.2, 0.85)}
+        {puff(950, 650, 2, 0.8)}
+        {puff(640, 380, 0.9, 0.4)}
+        {puff(60, 520, 1.2, 0.55)}
+        {puff(1160, 450, 1.1, 0.5)}
+      </g>
+    </svg>
+  )
+}

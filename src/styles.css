@@ -7,8 +7,10 @@
   --serif: 'Instrument Serif', Georgia, serif; /* titles */
   --mono: 'Geist Mono', ui-monospace, monospace; /* paragraphs 300 · highlights 600 */
   --radius: 16px;
-  /* Studio backdrop: one flat light blue, edge to edge */
-  --backdrop: #b8d8ee;
+  /* Sky, after the Black Friday hero art direction */
+  --sky-top: #5f9be3;
+  --sky-mid: #8dbbf0;
+  --sky-low: #c4def7;
 }
 
 *,
@@ -21,7 +23,7 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: var(--backdrop);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%) fixed var(--sky-mid);
   color: var(--black);
   font-family: var(--mono);
   font-weight: 300;
@@ -105,6 +107,14 @@ body {
 .app {
   position: relative;
   isolation: isolate;
+}
+.clouds {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
 }
 .stage {
   position: relative;
