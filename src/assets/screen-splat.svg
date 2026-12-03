@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-labelledby="title">
+<title id="title">One pill to get ice cream back on the menu. You unlocked 20% off your first Starter Kit.</title>
+<defs>
+<radialGradient id="cream" cx="43%" cy="32%" r="75%"><stop stop-color="#fffaea"/><stop offset=".72" stop-color="#fcf1d7"/><stop offset=".94" stop-color="#f2deb5"/><stop offset="1" stop-color="#dabc8b"/></radialGradient>
+<g id="stain"><path fill="url(#cream)" d="M-149-41C-154-59-183-70-179-77S-145-66-134-70C-118-76-124-102-109-105S-87-89-69-95C-43-104-54-134-39-132S-26-100-4-100C20-99 43-122 54-117S52-99 70-96C97-93 122-106 132-95S128-77 142-66C153-56 175-60 177-51S159-37 157-23C154-3 182 3 180 14S157 17 153 31C147 51 170 69 161 76S137 60 127 68C108 84 111 104 98 106S80 88 62 92C43 96 47 124 35 125S27 100 9 98C-14 93-38 109-54 103S-68 88-86 91C-109 96-117 92-118 82S-117 65-132 60C-147 55-170 65-174 54S-154 40-155 25C-157 9-184 4-182-7S-158-15-150-22Q-144-30-149-41Z"/><path d="M-129-61q11-3 15-14m-30 117q11-5 20 1M98 94q9-4 13-16" fill="none" stroke="#fffcf1" stroke-width="4" stroke-linecap="round"/><g fill="#f8ebcf"><ellipse cx="-184" cy="-87" rx="5" ry="3"/><ellipse cx="183" cy="57" rx="6" ry="4"/><ellipse cx="69" cy="-126" rx="4" ry="5"/></g></g></defs>
+<style>@media(prefers-reduced-motion:reduce){#animated{display:none}#still{display:inline}}</style>
+<g id="still" display="none" transform="translate(200 155)"><use href="#stain"/></g>
+<g id="animated"><g transform="translate(200 315)"><animateTransform attributeName="transform" type="translate" values="200 315;200 200;200 155;200 155" keyTimes="0;.44;.68;1" dur=".48s" fill="freeze"/><g transform="scale(0)"><animateTransform attributeName="transform" type="scale" values="0 0;.14 .23;1.045 .91;.98 1.025;1 1" keyTimes="0;.4;.72;.87;1" dur=".48s" fill="freeze"/><use href="#stain"/></g></g></g>
+<g id="offer-copy" text-anchor="middle" fill="#24271c" opacity="0"><animate attributeName="opacity" begin=".42s" dur=".2s" from="0" to="1" fill="freeze"/>
+<text x="200" y="122" font-family="Georgia,serif" font-size="27">Ice cream is back</text><text x="200" y="151" font-family="Georgia,serif" font-size="27">on the menu.</text>
+<text x="200" y="188" font-family="Arial,sans-serif" font-weight="bold" font-size="22">20% off</text><text x="200" y="209" font-family="Arial,sans-serif" font-size="14">your first Starter Kit</text></g>
+</svg>

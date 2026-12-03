@@ -1,0 +1,6 @@
+node_modules
+dist
+qa/*.png
+.vercel
+.DS_Store
+_to_delete/
