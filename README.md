@@ -1,12 +1,12 @@
-# Lactose Blaster · DairyPill welcome mini-game
+# Pop & Scoop · DairyPill welcome mini-game
 
-> 📄 **Full architecture and delivery notes (PDF):** [docs/Lactose-Blaster-Architecture.pdf](docs/Lactose-Blaster-Architecture.pdf)
+> 📄 **Full architecture and delivery notes (PDF):** [docs/Pop-and-Scoop-Architecture.pdf](docs/Pop-and-Scoop-Architecture.pdf)
 > This README follows the same structure.
 
-![The journey: first screen, swing, tablet launch, pop and fall, impact, payoff](docs/journey.png)
+![The journey: first screen, swing, tablet launch, pop and fall, impact, payoff with the chewing cow](docs/journey.png)
 
 A playable, mobile-first doorway into the [DairyPill Starter Kit](https://dairypill.com/products/starter-kit).
-Stack: Preact + TypeScript + Vite · JS 16.8 kB gzip · 186 / 186 Playwright checks · journey ≈ 3–6 s.
+Stack: Preact + TypeScript + Vite · JS 17.0 kB gzip · 194 / 194 Playwright checks · journey ≈ 3–6 s.
 
 ## 1. Concept
 
@@ -18,7 +18,7 @@ A cow hangs from a single balloon marked **LACTOSE**, swinging gently above an i
   - The rig freezes and the tablet launches from beside the cone in a spinning arc.
   - When it reaches the balloon, the balloon pops and the string disappears.
   - The cow falls from that exact spot into the centre of the scoop: the scoop squashes, the cow's legs buckle and it bounces once.
-- **Payoff:** at impact, vanilla splashes onto the screen with:
+- **Payoff:** at impact, vanilla splashes onto the screen; once the cow settles it starts chewing happily. The splash shows:
   - **"One pill to get ice cream back on the menu."**
   - "You unlocked **20% off\*** your first Starter Kit."
   - The **"Shop the Starter Kit →"** button, linked to `https://dairypill.com/products/starter-kit`.
@@ -34,6 +34,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 
 | Element | Source |
 | --- | --- |
+| Landed cow | `dairypill-happy-chewing-cow.svg` (supplied), swapped in once the cow settles: same pose, jaw animated, still under reduced motion |
 | Cow + balloon rig | `dairypill-single-balloon.svg` (supplied), inlined with `#floating-rig`, `#balloon`, `#string`, `#cow` intact |
 | Ice cream (cone + scoop) | `dairypill-cone.svg` (supplied), split so the scoop can squash on its own |
 | DairyPill tablet | `tablet.svg` from the supplied `dairypill-illustrated-v2.zip`, unchanged |
@@ -41,7 +42,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 | Colours `#e2ddce` `#e6ff87` `#000` | Notion › DairyPill Brand Guidelines › Visual Identity |
 | Typography | Notion: Instrument Serif (titles), Geist Mono Light (paragraphs) and Geist Mono Semibold (highlights), all self-hosted |
 | Wordmark | Official logo on dairypill.com, traced to SVG unchanged |
-| Sky and clouds | Art direction from the Black Friday hero in Notion |
+| Backdrop | One flat studio blue `#B8D8EE`, edge to edge, no clouds or horizon; a soft contact shadow under the cone tip |
 | Sound | Synthesised with Web Audio, so no audio files |
 
 ## 3. Architecture
@@ -79,7 +80,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 
 ## 4. QA
 
-`qa/journey.mjs` runs against the production build. Requests to dairypill.com are intercepted, so the tests count navigations without leaving the page. **186 / 186 checks pass.** They cover:
+`qa/journey.mjs` runs against the production build. Requests to dairypill.com are intercepted, so the tests count navigations without leaving the page. **194 / 194 checks pass.** They cover:
 
 - **Viewports:** 390×844, 390×664, 375×553, 320×568, 1280×800 and 1920×1080.
 - **Copy and layout:** copy, typography and spacing; the 80 px balloon and the swing; no scrolling.
@@ -87,6 +88,7 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 - **Tablet:** waits beside the cone, flies, bursts the balloon when it arrives, and can be tapped itself.
 - **Payoff:** splash at impact, cow centred and still visible, CTA inside the stain and navigating once.
 - **No thanks and sound:** "No thanks" goes to the homepage once; sound is off by default and the choice persists; "\*Demo offer only." is fine print.
+- **Studio look:** flat `#B8D8EE` backdrop with no clouds, cone contact shadow (≈ 57 × 6 px at 390) with no scrolling, no balloon glow, chewing cow once settled.
 - **Other modes:** keyboard and reduced motion.
 
 **Not verified:**
@@ -106,4 +108,4 @@ There is no start screen, timer or fail state. The cause and effect is the produ
 
 ## 6. Submission paragraph
 
-I built Lactose Blaster as a short, playable doorway into the Starter Kit. A cow hangs from a single balloon marked "lactose", swinging gently above an ice cream cone, and a DairyPill tablet waits beside the cone. One well-timed tap launches the tablet at the balloon. It pops, and the cow drops straight into the scoop. I chose this concept because the mechanic acts out the product's promise: one pill takes the lactose away, and what's left is dessert. The moment the cow lands, vanilla splashes onto the screen with "One pill to get ice cream back on the menu." and the offer. My design hypothesis is that one skill-light, cause-and-effect tap earns a few seconds of attention and a small win right before the product page, and that the payoff lands harder because the visitor caused it. There's no start screen and no fail state. A miss just lets you try again, and "No thanks" goes straight to the homepage. I built it with Preact, TypeScript and Vite, using the supplied SVG illustrations inline. A small requestAnimationFrame loop drives the swing, the tablet's flight, the fall and the bounce. The splash uses its own SMIL animation, and the sound is synthesised with Web Audio (off by default). Playwright tests cover six screen sizes, misses, hits at both ends of the swing, double taps, keyboard play and reduced motion. The JavaScript ships at about 17 kB gzipped.
+I built Pop & Scoop as a short, playable doorway into the Starter Kit. A cow hangs from a single balloon marked "lactose", swinging gently above an ice cream cone, and a DairyPill tablet waits beside the cone. One well-timed tap launches the tablet at the balloon. It pops, and the cow drops straight into the scoop. I chose this concept because the mechanic acts out the product's promise: one pill takes the lactose away, and what's left is dessert. The moment the cow lands, vanilla splashes onto the screen with "One pill to get ice cream back on the menu." and the offer. My design hypothesis is that one skill-light, cause-and-effect tap earns a few seconds of attention and a small win right before the product page, and that the payoff lands harder because the visitor caused it. There's no start screen and no fail state. A miss just lets you try again, and "No thanks" goes straight to the homepage. I built it with Preact, TypeScript and Vite, using the supplied SVG illustrations inline. A small requestAnimationFrame loop drives the swing, the tablet's flight, the fall and the bounce. The splash uses its own SMIL animation, and the sound is synthesised with Web Audio (off by default). Playwright tests cover six screen sizes, misses, hits at both ends of the swing, double taps, keyboard play and reduced motion. The JavaScript ships at about 17 kB gzipped.

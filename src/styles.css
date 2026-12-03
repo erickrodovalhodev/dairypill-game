@@ -7,10 +7,8 @@
   --serif: 'Instrument Serif', Georgia, serif; /* titles */
   --mono: 'Geist Mono', ui-monospace, monospace; /* paragraphs 300 · highlights 600 */
   --radius: 16px;
-  /* Sky, after the Black Friday hero art direction */
-  --sky-top: #5f9be3;
-  --sky-mid: #8dbbf0;
-  --sky-low: #c4def7;
+  /* Studio backdrop: one flat light blue, edge to edge */
+  --backdrop: #b8d8ee;
 }
 
 *,
@@ -23,7 +21,7 @@ html,
 body {
   margin: 0;
   height: 100%;
-  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%) fixed var(--sky-mid);
+  background: var(--backdrop);
   color: var(--black);
   font-family: var(--mono);
   font-weight: 300;
@@ -108,14 +106,6 @@ body {
   position: relative;
   isolation: isolate;
 }
-.clouds {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
 .stage {
   position: relative;
   min-height: 0;
@@ -135,22 +125,6 @@ body {
   outline: none;
   transform-box: fill-box;
   transform-origin: 50% 45%;
-}
-/* "tap me" cue until it's popped: a soft lime glow breathing around the balloon */
-.rig #balloon > path:first-of-type {
-  animation: balloon-hint 1.6s ease-in-out infinite;
-}
-.is-hit .rig #balloon > path:first-of-type {
-  animation: none;
-}
-@keyframes balloon-hint {
-  0%,
-  100% {
-    filter: drop-shadow(0 0 0 rgba(230, 255, 135, 0));
-  }
-  50% {
-    filter: drop-shadow(0 0 7px rgba(230, 255, 135, 0.95));
-  }
 }
 /* visible keyboard focus */
 .rig #balloon:focus-visible > path:first-of-type {

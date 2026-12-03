@@ -1,12 +1,18 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import wordmark from './brand/wordmark.svg?raw'
-import { CloudsArt, IceCreamArt, RIG_MARKUP, SPLAT, SPLAT_MARKUP } from './components/art'
+import { IceCreamArt, RIG_MARKUP, SPLAT, SPLAT_MARKUP } from './components/art'
+import chewingCowSvg from './assets/happy-chewing-cow.svg?raw'
 import tabletSvg from './assets/tablet.svg?raw'
 import { COPY, DESTINATION_URL, HOME_URL, RIG, SCENE, SCOOP_TOP, TABLET, TIMING } from './config'
 import { isMuted, play, setMuted, unlockAudio } from './sound'
 
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const SVGNS = 'http://www.w3.org/2000/svg'
+/** The happy chewing cow (same drawing, jaw animated): its inner markup replaces the rig cow's once it has landed. */
+const CHEWING_COW_INNER = chewingCowSvg
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/<title>[\s\S]*?<\/title>/, '')
 const TABLET_MARKUP = tabletSvg.replace('<svg ', `<svg x="${-TABLET.size / 2}" y="${-TABLET.size / 2}" width="${TABLET.size}" height="${TABLET.size}" `)
 /** Hooves sink a little into the scoop when the cow lands. */
 const LAND_HOOF_Y = SCOOP_TOP + 16
@@ -191,6 +197,12 @@ export function App() {
       { duration: final ? 260 : 420, easing: 'ease-out' },
     )
     if (final) {
+      // Settled on the scoop: swap in the happy chewing cow (same pose and frame, so nothing jumps).
+      const cowSvg = rigRef.current?.querySelector('#cow svg')
+      if (cowSvg) {
+        cowSvg.innerHTML = CHEWING_COW_INNER
+        cowSvg.classList.add('is-chewing')
+      }
       legsReact('settle')
       reveal() // reduced motion has no bounce, so the settle is the first impact
     }
@@ -411,7 +423,6 @@ export function App() {
 
   return (
     <main ref={appRef} class={`app${won ? ' is-won' : ''}${hitDone ? ' is-hit' : ''}`}>
-      <CloudsArt />
       <header class="top">
         <div class="wordmark" role="img" aria-label="DairyPill" dangerouslySetInnerHTML={{ __html: wordmark }} />
         <h1 class="headline" aria-hidden={won}>

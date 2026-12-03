@@ -23,7 +23,7 @@ export const COPY = {
 }
 
 /** Scene units (SVG viewBox 360 × 600). */
-export const SCENE = { w: 360, h: 600 }
+export const SCENE = { w: 360, h: 607 } // a little room under the cone tip for its contact shadow
 
 /**
  * The floating rig (dairypill-single-balloon.svg, 160 × 245): balloon centre x 88 (≈ 76 units wide,
