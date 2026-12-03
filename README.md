@@ -30,6 +30,12 @@ A cow hangs from a single balloon marked **LACTOSE**, swinging gently above an i
 
 There is no start screen, timer or fail state. The cause and effect is the product story: one pill removes the lactose, and ice cream is back on the menu.
 
+## Why it's built this way
+
+**Practical before playful.** Fun alone isn't the goal. This sits on the way to a product page, so it has to be practical and keep people on the screen, not just be cute. The whole interaction is capped at **10 seconds**: one tap, a 0.34 s tablet flight, a fall of under a second, and the offer is on screen. A typical run takes **≈ 3–6 s**. There is no loading screen, tutorial, timer, lives or fail state, so nothing breaks the visitor's attention or sends them away. A miss costs nothing, and the next tap can be the hit.
+
+**One pill, one tap.** The game is simple on purpose, because the product is simple: DairyPill makes life easier with **a single pill**. The mechanic mirrors that promise. There is one balloon, one tablet and one tap, and one pill takes the lactose away. If the game needed instructions, combos or several rounds, it would contradict the message. The payoff line says it directly: **"One pill to get ice cream back on the menu."**
+
 ## 2. Assets and brand sources
 
 | Element | Source |
