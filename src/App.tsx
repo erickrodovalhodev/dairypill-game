@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import wordmark from './brand/wordmark.svg?raw'
+import wordmark from './brand/dairypill-logo.png'
 import { CloudsArt, IceCreamArt, RIG_MARKUP, SPLAT, SPLAT_MARKUP } from './components/art'
 import chewingCowSvg from './assets/happy-chewing-cow.svg?raw'
 import tabletSvg from './assets/tablet.svg?raw'
@@ -429,7 +429,32 @@ export function App() {
     <main ref={appRef} class={`app${won ? ' is-won' : ''}${hitDone ? ' is-hit' : ''}`}>
       <CloudsArt />
       <header class="top">
-        <div class="wordmark" role="img" aria-label="DairyPill" dangerouslySetInnerHTML={{ __html: wordmark }} />
+        <a class="skip" href={HOME_URL} aria-hidden={won ? 'true' : undefined} tabIndex={won ? -1 : undefined}>
+          {COPY.noThanks}
+        </a>
+        <div class="wordmark">
+          <img src={wordmark} alt="DairyPill" />
+        </div>
+        <button
+          type="button"
+          class="sound-toggle"
+          aria-pressed={!muted}
+          aria-label={muted ? 'Sound off' : 'Sound on'}
+          onClick={() => {
+            setMuted(!muted)
+            setMutedState(!muted)
+            unlockAudio()
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+            {muted ? (
+              <path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            ) : (
+              <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            )}
+          </svg>
+        </button>
         <h1 class="headline" aria-hidden={won}>
           {COPY.headline}
         </h1>
@@ -507,29 +532,6 @@ export function App() {
           </div>
         </div>
       )}
-      <a class="skip" href={HOME_URL} aria-hidden={won ? 'true' : undefined} tabIndex={won ? -1 : undefined}>
-        {COPY.noThanks}
-      </a>
-      <button
-        type="button"
-        class="sound-toggle"
-        aria-pressed={!muted}
-        aria-label={muted ? 'Sound off' : 'Sound on'}
-        onClick={() => {
-          setMuted(!muted)
-          setMutedState(!muted)
-          unlockAudio()
-        }}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
-          {muted ? (
-            <path d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          ) : (
-            <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          )}
-        </svg>
-      </button>
     </main>
   )
 }
